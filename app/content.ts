@@ -247,12 +247,12 @@ export const siteContent: Record<Language, SiteContent> = {
     experiences: [
       {
         number: "01",
-        years: "2025 — PRESENT",
+        years: "08/2025 — 11/2026",
         company: "Ostfalia University of Applied Sciences",
-        role: "University Research Work",
+        role: "Research Assistant",
         headline: "AI components that survive outside the notebook.",
         summary:
-          "Developing and deploying AI components, maintaining GDPR-conscious Linux infrastructure, producing technical documentation, and guiding bachelor project teams in robotics, reinforcement learning, and vision-language models.",
+          "Developed and deployed AI components, maintained GDPR-conscious Linux infrastructure, wrote technical documentation, and guided bachelor project teams in robotics, reinforcement learning, and vision-language models.",
         capabilities: [
           "AI development",
           "Linux infrastructure",
@@ -277,12 +277,12 @@ export const siteContent: Record<Language, SiteContent> = {
       },
       {
         number: "03",
-        years: "2025 — PRESENT",
+        years: "2025 — 10/2026",
         company: "Master's Thesis Project",
         role: "Cell Segmentation Platform",
         headline: "Private microscopy data. On-premises AI.",
         summary:
-          "Building a separate browser-based platform for Cellpose segmentation in which microscopy images remain inside the lab network, with FastAPI services, PostgreSQL history, Docker development, and Kubernetes/GPU deployment.",
+          "Built a separate browser-based platform for Cellpose segmentation in which microscopy images remain inside the lab network, with FastAPI services, PostgreSQL history, Docker development, and Kubernetes/GPU deployment.",
         capabilities: [
           "Cellpose",
           "FastAPI",
@@ -292,7 +292,7 @@ export const siteContent: Record<Language, SiteContent> = {
       },
       {
         number: "04",
-        years: "2023 — 2026",
+        years: "09/2023 — 10/2026",
         company: "Clausthal University of Technology",
         role: "M.Sc. Digital Technologies",
         headline: "From mechanical systems to production AI.",
@@ -755,9 +755,9 @@ export const siteContent: Record<Language, SiteContent> = {
     experiences: [
       {
         number: "01",
-        years: "2025 — HEUTE",
+        years: "08/2025 — 11/2026",
         company: "Ostfalia Hochschule",
-        role: "Wissenschaftliche Hochschularbeit",
+        role: "Wissenschaftliche Hilfskraft",
         headline: "KI-Komponenten, die außerhalb des Notebooks bestehen.",
         summary:
           "Entwicklung und Deployment von KI-Komponenten, Pflege DSGVO-konformer Linux-Infrastruktur, technische Dokumentation sowie Betreuung von Bachelor-Projektgruppen in Robotik, Reinforcement Learning und Vision-Language-Modellen.",
@@ -785,7 +785,7 @@ export const siteContent: Record<Language, SiteContent> = {
       },
       {
         number: "03",
-        years: "2025 — HEUTE",
+        years: "2025 — 10/2026",
         company: "Masterarbeitsprojekt",
         role: "Cell Segmentation Platform",
         headline: "Private Mikroskopiedaten. KI im eigenen Netzwerk.",
@@ -800,7 +800,7 @@ export const siteContent: Record<Language, SiteContent> = {
       },
       {
         number: "04",
-        years: "2023 — 2026",
+        years: "09/2023 — 10/2026",
         company: "Technische Universität Clausthal",
         role: "M.Sc. Digital Technologies",
         headline: "Von mechanischen Systemen zu produktiver KI.",

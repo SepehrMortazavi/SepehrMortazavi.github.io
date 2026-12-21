@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useState } from "react";
 import {
   siteContent,
   type Language,
@@ -43,12 +43,10 @@ function OrbitStamp({ text }: { text: string }) {
 
 function ProjectScene({
   project,
-  index,
   total,
   generic,
 }: {
   project: Project;
-  index: number;
   total: number;
   generic: SiteContent["generic"];
 }) {
@@ -102,7 +100,6 @@ function ProjectScene({
     <article
       className={`project-scene tone-${project.tone}`}
       data-motion
-      style={{ "--stack-index": index } as CSSProperties}
     >
       <div className="project-ghost" aria-hidden="true">
         {project.number}
@@ -551,10 +548,9 @@ export default function Home() {
         </div>
 
         <div className="project-stack">
-          {content.projects.map((project, index) => (
+          {content.projects.map((project) => (
             <ProjectScene
               project={project}
-              index={index}
               total={content.projects.length}
               generic={content.generic}
               key={`${language}-${project.number}`}

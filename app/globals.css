@@ -1048,16 +1048,14 @@ a:hover > .arrow {
   position: relative;
   width: min(100% - 3rem, 1480px);
   margin-inline: auto;
-  padding-bottom: 18vh;
+  padding-bottom: 4rem;
 }
 
 .project-scene {
   --p: 0;
-  --stack-index: 0;
-  position: sticky;
-  top: calc(5rem + var(--stack-index) * 0.55rem);
+  position: relative;
   min-height: calc(100svh - 7rem);
-  margin-bottom: 18vh;
+  margin-bottom: clamp(2rem, 6vh, 5rem);
   padding: clamp(1.2rem, 3vw, 3rem);
   display: grid;
   grid-template-columns: minmax(20rem, 0.75fr) minmax(0, 1.25fr);
@@ -1119,19 +1117,20 @@ a:hover > .arrow {
   letter-spacing: 0.08em;
 }
 
-.project-copy h3 {
-  margin: 2rem 0 1.3rem;
-  font-size: clamp(3.5rem, 7vw, 7rem);
-  font-weight: 830;
-  line-height: 0.84;
-  letter-spacing: -0.08em;
-  hyphens: auto;
-  text-wrap: balance;
-  transform: translate3d(calc(var(--p) * -2vw + 1vw), 0, 0);
+.project-copy {
+  container-type: inline-size;
+  min-width: 0;
 }
 
-html[lang="de"] .project-copy h3 {
-  font-size: clamp(3rem, 5.5vw, 6.2rem);
+.project-copy h3 {
+  margin: 2rem 0 1.3rem;
+  font-size: min(15cqi, 5.5rem);
+  font-weight: 830;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-wrap: balance;
 }
 
 .project-copy > p {
@@ -1589,25 +1588,13 @@ html[lang="de"] .project-copy h3 {
 }
 
 .number-grid > div {
+  min-width: 0;
   min-height: 280px;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   border-right: 1px solid rgba(255, 255, 255, 0.55);
   border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-  transform: translate3d(0, calc(3rem - var(--p) * 3rem), 0);
-}
-
-.number-grid > div:nth-child(2) {
-  transform: translate3d(0, calc(5rem - var(--p) * 5rem), 0);
-}
-
-.number-grid > div:nth-child(3) {
-  transform: translate3d(0, calc(7rem - var(--p) * 7rem), 0);
-}
-
-.number-grid > div:nth-child(4) {
-  transform: translate3d(0, calc(9rem - var(--p) * 9rem), 0);
 }
 
 .number-grid span,
@@ -1627,6 +1614,7 @@ html[lang="de"] .project-copy h3 {
 
 .number-grid p {
   margin: 1.2rem 0 0;
+  min-height: 2lh;
 }
 
 .skills {
@@ -2388,7 +2376,7 @@ html[lang="de"] .project-copy h3 {
   }
 
   .project-copy h3 {
-    font-size: clamp(3.2rem, 13vw, 5.5rem);
+    font-size: min(15cqi, 4rem);
   }
 
   .project-ghost {
