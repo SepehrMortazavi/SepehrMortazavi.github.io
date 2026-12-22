@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Fragment, useEffect, useState } from "react";
 import {
+  contactEmail,
   siteContent,
   type Language,
   type Project,
@@ -115,7 +116,7 @@ function ProjectScene({
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <div className="project-result">
-          <span>{generic.provenResult}</span>
+          <span>{project.resultLabel ?? generic.provenResult}</span>
           <strong>{project.result}</strong>
         </div>
         {project.disclosure ? (
@@ -683,9 +684,9 @@ export default function Home() {
           </div>
 
           <div className="contact-actions">
-            <a className="email-link" href="mailto:msepehr812@gmail.com">
+            <a className="email-link" href={`mailto:${contactEmail}`}>
               <span>{content.contact.email}</span>
-              <strong>msepehr812@gmail.com</strong>
+              <strong>{contactEmail}</strong>
               <Arrow />
             </a>
             <div>

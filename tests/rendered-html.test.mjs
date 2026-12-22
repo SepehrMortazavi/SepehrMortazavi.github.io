@@ -32,7 +32,7 @@ test("exports the portfolio with core content and navigation", async () => {
   assert.match(html, /REQUEST REPOSITORY ACCESS/);
   assert.match(
     html,
-    /mailto:msepehr812@gmail\.com\?subject=Request%20access%20to%203D%20Print%20Management%20portfolio/,
+    /mailto:sepehrmortazavi\.de@gmail\.com\?subject=Request%20access%20to%203D%20Print%20Management%20portfolio/,
   );
   assert.doesNotMatch(
     html,
@@ -49,7 +49,7 @@ test("exports the portfolio with core content and navigation", async () => {
   assert.match(html, /Robot-Arm RL/);
   assert.match(html, /aria-label="English"/);
   assert.match(html, /aria-label="German"/);
-  assert.match(html, /mailto:msepehr812@gmail\.com/);
+  assert.match(html, /mailto:sepehrmortazavi\.de@gmail\.com/);
   assert.match(
     html,
     /href="\/Sepehr-Mortazavi-CV\.pdf" download=""/,
@@ -132,4 +132,21 @@ test("includes responsive and reduced-motion safeguards", async () => {
   assert.match(css, /@media \(max-width: 500px\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /\.cursor-wash\s*\{\s*display:\s*none;/);
+});
+
+test("leads with Sustainable 3D and distinguishes estimates from measured results", async () => {
+  const html = await readFile(exportedIndex, "utf8");
+  const projects = html.split('<article class="project-scene').slice(1).map(part => part.split("</article>")[0]);
+  assert.equal(projects.length, 7);
+  const study = projects[0];
+  assert.match(study, /Sustainable 3D/);
+  assert.match(study, /MODEL ESTIMATE · NOT VALIDATED/);
+  assert.doesNotMatch(study, /PROVEN RESULT/);
+  assert.match(html, /Data Engineering/);
+  assert.match(html, /3D PRINT CONFIGURATIONS COMPARED/);
+  const details = await readFile(new URL("../out/projects/3d-print-manager/index.html", import.meta.url), "utf8");
+  for (const page of [html, details]) {
+    const emails = [...page.matchAll(/mailto:([^"?]+)/g)].map(match => match[1]);
+    assert.deepEqual([...new Set(emails)], ["sepehrmortazavi.de@gmail.com"]);
+  }
 });

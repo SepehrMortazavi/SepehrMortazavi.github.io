@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { printManagementAccessUrl } from "../../content";
 import styles from "./case-study.module.css";
 
 type Language = "en" | "de";
@@ -329,7 +330,7 @@ export default function CaseStudy() {
         <h2>{content.boundaryTitle}</h2>
         <p>{content.boundaryBody}</p>
         <div className={styles.actions}>
-          <a href="mailto:msepehr812@gmail.com?subject=Request%20access%20to%203D%20Print%20Management%20portfolio">
+          <a href={printManagementAccessUrl}>
             {content.request} <span aria-hidden="true">↗</span>
           </a>
           <a href="/Sepehr-Mortazavi-CV.pdf" download>

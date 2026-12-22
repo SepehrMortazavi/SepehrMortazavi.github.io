@@ -12,6 +12,7 @@ export type Project = {
   label: string;
   description: string;
   result: string;
+  resultLabel?: string;
   disclosure?: string;
   image?: string;
   imageAlt: string;
@@ -162,8 +163,9 @@ const sustainablePrintingUrl =
   "https://github.com/SepehrMortazavi/sustainable-3d-printing-portfolio";
 const sustainablePrintingGalleryUrl =
   "https://sepehrmortazavi.github.io/sustainable-3d-printing-portfolio/";
-const printManagementAccessUrl =
-  "mailto:msepehr812@gmail.com?subject=Request%20access%20to%203D%20Print%20Management%20portfolio";
+export const contactEmail = "sepehrmortazavi.de@gmail.com";
+export const printManagementAccessUrl =
+  `mailto:${contactEmail}?subject=Request%20access%20to%203D%20Print%20Management%20portfolio`;
 
 export const siteContent: Record<Language, SiteContent> = {
   en: {
@@ -356,6 +358,51 @@ export const siteContent: Record<Language, SiteContent> = {
     projects: [
       {
         number: "01",
+        title: "Sustainable 3D",
+        label: "DATA ANALYSIS / 3D PRINTING",
+        description:
+          "At TU Clausthal, I compared energy use and material waste across 15 FDM print configurations. I reconstructed toolpaths from G-code to show how part orientation changes the print path.",
+        resultLabel: "MODEL ESTIMATE · NOT VALIDATED",
+        result: "Up to 20% less energy use and about 15% less material waste",
+        disclosure:
+          "The estimates come from a simplified model. The gallery shows a reconstruction. The original study and data are private and unavailable for reuse.",
+        imageAlt: "Sustainable 3D-printing research gallery",
+        mediaHref: sustainablePrintingGalleryUrl,
+        mediaLabel: "OPEN LIVE GALLERY",
+        gallery: [
+          {
+            src: "/projects/sustainable-3d/slicer-setup.jpg",
+            alt: "Slicer setup from the sustainable 3D-printing study",
+            label: "SLICER SETUP",
+          },
+          {
+            src: "/projects/sustainable-3d/toolpath-analysis.jpg",
+            alt: "G-code toolpath analysis from the public project portfolio",
+            label: "TOOLPATH ANALYSIS",
+          },
+          {
+            src: "/projects/sustainable-3d/orientation-result.jpg",
+            alt: "Part-orientation comparison from the sustainability study",
+            label: "ORIENTATION STUDY",
+          },
+        ],
+        actions: [
+          {
+            label: "OPEN LIVE GALLERY",
+            href: sustainablePrintingGalleryUrl,
+            emphasis: "primary",
+          },
+          {
+            label: "VIEW PUBLIC REPOSITORY",
+            href: sustainablePrintingUrl,
+            emphasis: "secondary",
+          },
+        ],
+        tags: ["Cura", "G-code", "Python", "3D visualisation"],
+        tone: "peach",
+      },
+      {
+        number: "02",
         title: "CellCore",
         label: "INNOVATION VENTURE / TUNICORN WINNER",
         description:
@@ -383,7 +430,7 @@ export const siteContent: Record<Language, SiteContent> = {
         tone: "lime",
       },
       {
-        number: "02",
+        number: "03",
         title: "Cell Segmentation Platform",
         label: "MASTER'S THESIS / ON-PREMISES AI",
         description:
@@ -420,50 +467,6 @@ export const siteContent: Record<Language, SiteContent> = {
         ],
         tags: ["Cellpose", "FastAPI", "PostgreSQL", "Kubernetes"],
         tone: "blue",
-      },
-      {
-        number: "03",
-        title: "Sustainable 3D",
-        label: "ACADEMIC PROJECT / SUSTAINABILITY",
-        description:
-          "Academic research at TU Clausthal on resource-aware FDM decisions across 15 print configurations, combining energy and material indicators with G-code toolpath reconstruction and interactive 3D analysis.",
-        result: "Up to 20% energy · ≈15% material-waste potential",
-        disclosure:
-          "Public-safe portfolio reconstruction only. The original academic submission and data are withheld, and no reuse license is granted.",
-        imageAlt: "Sustainable 3D-printing research gallery",
-        mediaHref: sustainablePrintingGalleryUrl,
-        mediaLabel: "OPEN LIVE GALLERY",
-        gallery: [
-          {
-            src: "/projects/sustainable-3d/slicer-setup.jpg",
-            alt: "Slicer setup from the sustainable 3D-printing study",
-            label: "SLICER SETUP",
-          },
-          {
-            src: "/projects/sustainable-3d/toolpath-analysis.jpg",
-            alt: "G-code toolpath analysis from the public project portfolio",
-            label: "TOOLPATH ANALYSIS",
-          },
-          {
-            src: "/projects/sustainable-3d/orientation-result.jpg",
-            alt: "Part-orientation comparison from the sustainability study",
-            label: "ORIENTATION STUDY",
-          },
-        ],
-        actions: [
-          {
-            label: "OPEN LIVE GALLERY",
-            href: sustainablePrintingGalleryUrl,
-            emphasis: "primary",
-          },
-          {
-            label: "VIEW PUBLIC REPOSITORY",
-            href: sustainablePrintingUrl,
-            emphasis: "secondary",
-          },
-        ],
-        tags: ["Cura", "G-code", "Python", "3D visualisation"],
-        tone: "peach",
       },
       {
         number: "04",
@@ -584,8 +587,8 @@ export const siteContent: Record<Language, SiteContent> = {
         },
         {
           number: "03",
-          value: "20%",
-          label: "ENERGY-SAVING POTENTIAL",
+          value: "15",
+          label: "3D PRINT CONFIGURATIONS COMPARED",
         },
         {
           number: "04",
@@ -657,7 +660,7 @@ export const siteContent: Record<Language, SiteContent> = {
       title: "HAVE A SYSTEM",
       emphasis: "WORTH BUILDING?",
       body:
-        "Open to AI/ML engineering roles, MLOps work, robotics projects, and research collaboration.",
+        "Open to roles in Data Engineering, AI/ML engineering, MLOps and robotics, as well as research collaborations.",
       email: "EMAIL ME",
       github: "GITHUB",
       linkedin: "LINKEDIN",
@@ -864,6 +867,51 @@ export const siteContent: Record<Language, SiteContent> = {
     projects: [
       {
         number: "01",
+        title: "Nachhaltiger 3D-Druck",
+        label: "DATENANALYSE / 3D-DRUCK",
+        description:
+          "An der TU Clausthal habe ich Energieverbrauch und Materialabfall für 15 FDM-Druckkonfigurationen verglichen. Aus dem G-Code habe ich die Druckbahnen rekonstruiert, um den Einfluss der Bauteilausrichtung zu zeigen.",
+        resultLabel: "MODELLSCHÄTZUNG · NICHT VALIDIERT",
+        result: "Potenziell bis zu 20 % weniger Energieverbrauch und rund 15 % weniger Materialabfall",
+        disclosure:
+          "Die Schätzungen beruhen auf einem vereinfachten Modell. Die Galerie zeigt eine Rekonstruktion. Originalarbeit und Daten sind privat und nicht zur Weiterverwendung freigegeben.",
+        imageAlt: "Galerie der Forschungsarbeit zu nachhaltigem 3D-Druck",
+        mediaHref: sustainablePrintingGalleryUrl,
+        mediaLabel: "LIVE-GALERIE ÖFFNEN",
+        gallery: [
+          {
+            src: "/projects/sustainable-3d/slicer-setup.jpg",
+            alt: "Slicer-Einstellungen aus der Studie zum nachhaltigen 3D-Druck",
+            label: "SLICER-SETUP",
+          },
+          {
+            src: "/projects/sustainable-3d/toolpath-analysis.jpg",
+            alt: "G-Code-Werkzeugweganalyse aus dem öffentlichen Projektportfolio",
+            label: "WERKZEUGWEGANALYSE",
+          },
+          {
+            src: "/projects/sustainable-3d/orientation-result.jpg",
+            alt: "Bauteilorientierungsvergleich aus der Nachhaltigkeitsstudie",
+            label: "ORIENTIERUNGSSTUDIE",
+          },
+        ],
+        actions: [
+          {
+            label: "LIVE-GALERIE ÖFFNEN",
+            href: sustainablePrintingGalleryUrl,
+            emphasis: "primary",
+          },
+          {
+            label: "ÖFFENTLICHES REPOSITORY",
+            href: sustainablePrintingUrl,
+            emphasis: "secondary",
+          },
+        ],
+        tags: ["Cura", "G-Code", "Python", "3D-Visualisierung"],
+        tone: "peach",
+      },
+      {
+        number: "02",
         title: "CellCore",
         label: "INNOVATIONSVORHABEN / TUNICORN-SIEGER",
         description:
@@ -891,7 +939,7 @@ export const siteContent: Record<Language, SiteContent> = {
         tone: "lime",
       },
       {
-        number: "02",
+        number: "03",
         title: "Cell Segmentation Platform",
         label: "MASTERARBEIT / ON-PREMISES-KI",
         description:
@@ -929,50 +977,6 @@ export const siteContent: Record<Language, SiteContent> = {
         ],
         tags: ["Cellpose", "FastAPI", "PostgreSQL", "Kubernetes"],
         tone: "blue",
-      },
-      {
-        number: "03",
-        title: "Nachhaltiger 3D-Druck",
-        label: "AKADEMISCHES PROJEKT / NACHHALTIGKEIT",
-        description:
-          "Akademische Forschungsarbeit an der TU Clausthal zu ressourcenbewussten FDM-Entscheidungen über 15 Druckkonfigurationen—mit Energie- und Materialindikatoren, Rekonstruktion von G-Code-Werkzeugwegen und interaktiver 3D-Analyse.",
-        result: "Bis zu 20 % Energie · ≈15 % Materialabfall-Potenzial",
-        disclosure:
-          "Ausschließlich öffentlich sichere Portfolio-Rekonstruktion. Die ursprüngliche Abgabe und Daten bleiben zurückgehalten; eine Wiederverwendungslizenz wird nicht erteilt.",
-        imageAlt: "Galerie der Forschungsarbeit zu nachhaltigem 3D-Druck",
-        mediaHref: sustainablePrintingGalleryUrl,
-        mediaLabel: "LIVE-GALERIE ÖFFNEN",
-        gallery: [
-          {
-            src: "/projects/sustainable-3d/slicer-setup.jpg",
-            alt: "Slicer-Einstellungen aus der Studie zum nachhaltigen 3D-Druck",
-            label: "SLICER-SETUP",
-          },
-          {
-            src: "/projects/sustainable-3d/toolpath-analysis.jpg",
-            alt: "G-Code-Werkzeugweganalyse aus dem öffentlichen Projektportfolio",
-            label: "WERKZEUGWEGANALYSE",
-          },
-          {
-            src: "/projects/sustainable-3d/orientation-result.jpg",
-            alt: "Bauteilorientierungsvergleich aus der Nachhaltigkeitsstudie",
-            label: "ORIENTIERUNGSSTUDIE",
-          },
-        ],
-        actions: [
-          {
-            label: "LIVE-GALERIE ÖFFNEN",
-            href: sustainablePrintingGalleryUrl,
-            emphasis: "primary",
-          },
-          {
-            label: "ÖFFENTLICHES REPOSITORY",
-            href: sustainablePrintingUrl,
-            emphasis: "secondary",
-          },
-        ],
-        tags: ["Cura", "G-Code", "Python", "3D-Visualisierung"],
-        tone: "peach",
       },
       {
         number: "04",
@@ -1094,8 +1098,8 @@ export const siteContent: Record<Language, SiteContent> = {
         },
         {
           number: "03",
-          value: "20%",
-          label: "ENERGIEEINSPARPOTENZIAL",
+          value: "15",
+          label: "3D-DRUCKVARIANTEN IM VERGLEICH",
         },
         {
           number: "04",
@@ -1167,7 +1171,7 @@ export const siteContent: Record<Language, SiteContent> = {
       title: "EIN SYSTEM",
       emphasis: "DAS SICH ZU BAUEN LOHNT?",
       body:
-        "Offen für Positionen im KI-/ML-Engineering, MLOps-Arbeit, Robotikprojekte und Forschungskooperationen.",
+        "Offen für Positionen in den Bereichen Data Engineering, KI/ML, MLOps und Robotik sowie für Forschungskooperationen.",
       email: "E-MAIL SENDEN",
       github: "GITHUB",
       linkedin: "LINKEDIN",
