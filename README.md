@@ -28,4 +28,4 @@ npm test        # build and check the pages
 
 ## Reuse
 
-The source code may be used as an example for your own site. Texts, photos, project images and the CV are not licensed for reuse.
+Texts, photos, project images and the CV are not licensed for reuse.
